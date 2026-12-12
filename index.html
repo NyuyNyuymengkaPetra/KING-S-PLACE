@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="King's Place Guest House offers comfortable furnished apartments in Damas, Yaounde, Cameroon.">
     <title>King's Place Guest House</title>
-    <!-- Linking your separate CSS file -->
     <link rel="stylesheet" href="style.css">
+    <script src="booking-config.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-
-    <!-- Navigation Bar -->
-    <nav>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="navbar" aria-label="Main navigation">
         <div class="logo-area">
-            <span>👑 KING'S PLACE</span>
+            <a href="#home" aria-label="King's Place home"><span aria-hidden="true">👑</span> KING'S PLACE</a>
         </div>
-        <ul class="nav-links">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only">Toggle navigation</span>
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About Us</a></li>
             <li><a href="#apartments">Our Apartments</a></li>
@@ -25,145 +30,164 @@
         <a href="#reserve" class="book-btn-nav">Book an Apartment</a>
     </nav>
 
-    <!-- 1. Home / Hero Section -->
-    <section id="home" class="hero">
-        <h4>WELCOME TO</h4>
-        <h1>King's Place Guest House</h1>
-        <p>Your comfort, our priority. Enjoy a peaceful and luxurious stay with fully equipped apartments, modern amenities, and excellent service.</p>
-        <a href="#reserve" class="btn-primary">Book an Apartment</a>
-    </section>
-
-    <!-- 2. Features Bar Section (Initial Position Restored) -->
-    <section class="features-section-standalone">
-        <div class="section-container">
-            <div class="features-bar">
-                <div class="feature-item">📶 Free WiFi<br><small>Stay connected</small></div>
-                <div class="feature-item">🏊‍♂️ Swimming Pool<br><small>Relax & unwind</small></div>
-                <div class="feature-item">🛡️ 24/7 Security<br><small>Guard man on site</small></div>
-                <div class="feature-item">👥 Good Staffs<br><small>Always ready to help</small></div>
-                <div class="feature-item">🚗 Accessible Road<br><small>Easy to reach</small></div>
+    <main id="main-content">
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO</p>
+                <h1>King's Place Guest House</h1>
+                <p>Your comfort, our priority. Enjoy a peaceful and comfortable stay with fully equipped apartments, modern amenities, and attentive service.</p>
+                <a href="#reserve" class="btn-primary">Book an Apartment</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 3. About Us Section (Expanded to take full section width with rich text) -->
-    <section id="about">
-        <div class="section-container" style="max-width: 900px;">
-            <h2 class="section-title">About King's Place</h2>
-            <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-top: 20px;">
-                <p style="line-height: 1.8; font-size: 1.1rem; color: #444; margin-bottom: 20px;">
+        <section class="features-section" aria-label="Guest house highlights">
+            <div class="section-container">
+                <div class="features-bar">
+                    <div class="feature-item"><span aria-hidden="true">📶</span> Free WiFi<small>Stay connected</small></div>
+                    <div class="feature-item"><span aria-hidden="true">🏊</span> Swimming Pool<small>Relax and unwind</small></div>
+                    <div class="feature-item"><span aria-hidden="true">🛡️</span> 24/7 Security<small>Attentive on-site security</small></div>
+                    <div class="feature-item"><span aria-hidden="true">👥</span> Friendly Staff<small>Always ready to help</small></div>
+                    <div class="feature-item"><span aria-hidden="true">🚗</span> Accessible Road<small>Easy to reach</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-container about-container">
+                <h2 class="section-title">About King's Place</h2>
+                <div class="about-card">
+                    <p>
                     King's Place is a premier modern guest house proudly owned by Kingsley Tita, based in the United States of America (Maryland). Situated in the serene and accessible neighborhood of Damas, Yaoundé, we provide a safe, exceptionally comfortable, and luxurious sanctuary for both local and international travelers.
-                </p>
-                <p style="line-height: 1.8; font-size: 1.1rem; color: #444; margin-bottom: 20px;">
+                    </p>
+                    <p>
                     Whether you are visiting for business, a family holiday, or a quiet couples' getaway, our properties are meticulously designed to make you feel right at home. We combine world-class hospitality standards with local warmth, featuring fully equipped private apartments, stable electricity backed by heavy-duty generators, abundant clean water supply, and round-the-clock professional security.
-                </p>
-                <p style="line-height: 1.8; font-size: 1.1rem; color: #444;">
+                    </p>
+                    <p>
                     At King's Place Guest House, your ultimate satisfaction and peace of mind remain our highest priority from the moment you check in to the day you depart.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Our Apartments Section -->
-    <section id="apartments">
-        <div class="section-container">
-            <h2 class="section-title">Our Apartments</h2>
-            <p class="section-subtitle" style="color: #666; margin-bottom: 25px;">Fully equipped apartments with everything you need.</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 15px;">
-                    <div style="height: 160px; background: url('Images/bed.jpeg') center/cover; border-radius: 6px;"></div>
-                    <h3 style="margin-top: 12px; color: #0b2b1d;">🛏️ 2 Bedrooms</h3>
-                </div>
-                <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 15px;">
-                    <div style="height: 160px; background: url('Images/bigappartment.jpeg') center/cover; border-radius: 6px;"></div>
-                    <h3 style="margin-top: 12px; color: #0b2b1d;">🛋️ Big Parlour</h3>
-                </div>
-                <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 15px;">
-                    <div style="height: 160px; background: url('Images/dinning.jpeg') center/cover; border-radius: 6px;"></div>
-                    <h3 style="margin-top: 12px; color: #0b2b1d;">🍳 Fully Equipped Kitchen</h3>
+                    </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 5. Facilities Section -->
-    <section id="facilities">
-        <div class="section-container">
-            <h2 class="section-title">Our Facilities</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 20px;">
-                <div style="background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 600; color: #0b2b1d; border-left: 4px solid #d4af37;">📶 Free WiFi</div>
-                <div style="background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 600; color: #0b2b1d; border-left: 4px solid #d4af37;">🏊‍♂️ Swimming Pool</div>
-                <div style="background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 600; color: #0b2b1d; border-left: 4px solid #d4af37;">⚡ Generator</div>
-                <div style="background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 600; color: #0b2b1d; border-left: 4px solid #d4af37;">🅿️ Secure Parking</div>
-                <div style="background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 600; color: #0b2b1d; border-left: 4px solid #d4af37;">🛡️ 24/7 Security</div>
-                <div style="background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 600; color: #0b2b1d; border-left: 4px solid #d4af37;">👥 Good Staffs</div>
+        <section id="apartments">
+            <div class="section-container">
+                <h2 class="section-title">Our Apartments</h2>
+                <p class="section-subtitle">Choose from our collection of comfortable apartments, a studio, and single rooms.</p>
+                <div class="apartments-grid">
+                    <article class="apartment-card">
+                        <img src="Images/bigappartment.jpeg" alt="Spacious apartment living area" loading="lazy">
+                        <h3><span aria-hidden="true">🏠</span> Large Apartment <small>2 units · 2 bedrooms · big parlour · 2 toilets · equipped kitchen</small></h3>
+                    </article>
+                    <article class="apartment-card">
+                        <img src="Images/bed.jpeg" alt="Smaller apartment interior" loading="lazy">
+                        <h3><span aria-hidden="true">🏠</span> Smaller Apartment <small>2 units</small></h3>
+                    </article>
+                    <article class="apartment-card">
+                        <img src="Images/2bedroom.jpeg" alt="Studio apartment interior" loading="lazy">
+                        <h3><span aria-hidden="true">🛋️</span> Studio <small>1 unit · bedroom, parlour & kitchen</small></h3>
+                    </article>
+                    <article class="apartment-card">
+                        <img src="Images/room.jpeg" alt="Single guest room" loading="lazy">
+                        <h3><span aria-hidden="true">🛏️</span> Single Room <small>2 units · kitchen & toilet</small></h3>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 6. Gallery Section -->
-    <section id="gallery">
-        <div class="section-container">
-            <h2 class="section-title">Gallery</h2>
-            <p class="section-subtitle" style="color: #666; margin-bottom: 20px;">Take a look at some of our beautiful spaces.</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
-                <div style="height: 200px; background: url('Images/main building.jpeg') center/cover; border-radius: 6px;"></div>
-                <div style="height: 200px; background: url('Images/room.jpeg') center/cover; border-radius: 6px;"></div>
-                <div style="height: 200px; background: url('Images/toilette.jpeg') center/cover; border-radius: 6px;"></div>
-                <div style="height: 200px; background: url('Images/ba.jpeg') center/cover; border-radius: 6px;"></div>
+        <section id="facilities">
+            <div class="section-container">
+                <h2 class="section-title">Our Facilities</h2>
+                <div class="facilities-grid">
+                    <div class="facility-item"><span aria-hidden="true">📶</span> Free WiFi</div>
+                    <div class="facility-item"><span aria-hidden="true">🏊</span> Swimming Pool</div>
+                    <div class="facility-item"><span aria-hidden="true">⚡</span> Generator</div>
+                    <div class="facility-item"><span aria-hidden="true">🅿️</span> Secure Parking</div>
+                    <div class="facility-item"><span aria-hidden="true">🛡️</span> 24/7 Security</div>
+                    <div class="facility-item"><span aria-hidden="true">👥</span> Friendly Staff</div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 7. Reservation & Contact Section (Combined side-by-side in one section) -->
-    <section id="reserve">
-        <div class="section-container">
-            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start;">
-                
-                <!-- Left: Reservation Form -->
-                <div style="background: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-                    <h2 class="section-title" style="margin-bottom: 10px;">Make a Reservation</h2>
-                    <p class="section-subtitle" style="color: #666; margin-bottom: 20px;">Fill the form below to request a booking.</p>
-                    <form>
-                        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
-                            <input type="text" placeholder="Full Name *" required style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
-                            <input type="email" placeholder="Email Address *" required style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+        <section id="gallery">
+            <div class="section-container">
+                <h2 class="section-title">Gallery</h2>
+                <p class="section-subtitle">Take a look at some of our beautiful spaces.</p>
+                <div class="gallery-grid">
+                    <button class="gallery-item" type="button" data-full="Images/main building.jpeg" aria-label="View main building"><img src="Images/main building.jpeg" alt="King's Place main building" loading="lazy"></button>
+                    <button class="gallery-item" type="button" data-full="Images/room.jpeg" aria-label="View guest room"><img src="Images/room.jpeg" alt="Comfortable guest room" loading="lazy"></button>
+                    <button class="gallery-item" type="button" data-full="Images/toilette.jpeg" aria-label="View bathroom"><img src="Images/toilette.jpeg" alt="Clean bathroom" loading="lazy"></button>
+                    <button class="gallery-item" type="button" data-full="Images/ba.jpeg" aria-label="View apartment area"><img src="Images/ba.jpeg" alt="Apartment interior" loading="lazy"></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reserve">
+            <div class="section-container reservation-grid">
+                <div class="reservation-card">
+                    <h2 class="section-title">Make a Reservation</h2>
+                    <p class="section-subtitle">Check availability and request a stay. Requests are pending until confirmed by our team.</p>
+                    <form id="reservation-form">
+                        <div class="form-row">
+                            <label>Full Name *
+                                <input type="text" name="name" autocomplete="name" required>
+                            </label>
+                            <label>Email Address *
+                                <input type="email" name="email" autocomplete="email" required>
+                            </label>
                         </div>
-                        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
-                            <input type="tel" placeholder="Phone Number *" required style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
-                            <select style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
-                                <option>Select Room Type *</option>
-                                <option>2 Bedrooms</option>
-                                <option>Big Parlour</option>
-                                <option>Fully Equipped Kitchen</option>
-                            </select>
+                        <div class="form-row">
+                            <label>Phone Number *
+                                <input type="tel" name="phone" autocomplete="tel" required>
+                            </label>
+                            <label>Room Type *
+                                <select name="room" id="room-type" required>
+                                    <option value="">Loading options...</option>
+                                    <option value="large-apartment">Large Apartment (2 units)</option>
+                                    <option value="smaller-apartment">Smaller Apartment (2 units)</option>
+                                    <option value="studio">Studio (1 unit)</option>
+                                    <option value="single-room">Single Room (2 units)</option>
+                                </select>
+                            </label>
                         </div>
-                        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
-                            <input type="date" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
-                            <input type="date" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <div class="form-row">
+                            <label>Check-in *
+                                <input type="date" name="checkin" id="checkin" required>
+                            </label>
+                            <label>Check-out *
+                                <input type="date" name="checkout" id="checkout" required>
+                            </label>
                         </div>
-                        <button type="submit" class="btn-primary" style="width: 100%; border: none; padding: 14px; margin-top: 5px;">Send Reservation Request</button>
+                        <label>Additional requests
+                            <textarea name="message" rows="4" placeholder="Number of guests or special requests"></textarea>
+                        </label>
+                        <p id="availability-status" class="availability-status" role="status" aria-live="polite">Choose dates to check availability.</p>
+                        <div id="turnstile-container" class="turnstile-container"></div>
+                        <button type="submit" class="btn-primary submit-btn">Send Reservation Request</button>
+                        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
                     </form>
+                    <p class="booking-fallback">Online booking setup is pending? <a href="mailto:kingsofplace@yahoo.com?subject=Reservation%20inquiry">Send an email inquiry</a>.</p>
                 </div>
 
-                <!-- Right: Contact Us -->
-                <div style="background: #0b2b1d; color: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); height: 100%;">
-                    <h2 class="section-title" style="color: #d4af37; border-bottom-color: #d4af37; margin-bottom: 15px;">Contact Us</h2>
-                    <p style="margin-bottom: 20px; color: #ddd; font-size: 0.95rem;">We are always available to answer your inquiries and book your stay.</p>
-                    <p style="margin-bottom: 15px; font-size: 0.95rem;">📍 <strong>Address:</strong> Damas, Yaoundé, Cameroon</p>
-                    <p style="margin-bottom: 15px; font-size: 0.95rem;">📞 <strong>Phone:</strong> +237 ... (WhatsApp)</p>
-                    <p style="margin-bottom: 25px; font-size: 0.95rem;">✉️ <strong>Email:</strong> kingsofplace@yahoo.com</p>
-                    <a href="https://wa.me/" target="_blank" style="display: block; background-color: #25d366; color: white; text-align: center; padding: 12px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 0.95rem;">💬 Chat on WhatsApp</a>
-                </div>
-
+                <aside class="contact-card">
+                    <h2>Contact Us</h2>
+                    <p>We are available to answer your inquiries and help plan your stay.</p>
+                    <ul>
+                        <li><span aria-hidden="true">📍</span><strong>Address</strong><br>Damas, Yaoundé, Cameroon</li>
+                        <li><span aria-hidden="true">✉️</span><strong>Email</strong><br><a href="mailto:kingsofplace@yahoo.com">kingsofplace@yahoo.com</a></li>
+                    </ul>
+                    <a class="email-btn" href="mailto:kingsofplace@yahoo.com?subject=Reservation%20inquiry">Send an Email</a>
+                </aside>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer style="background-color: #06180f; color: #aaa; text-align: center; padding: 20px; font-size: 0.9rem;">
-        <p>&copy; 2026 King's Place Guest House. All rights reserved.</p>
+    <footer>
+        <p>&copy; <span id="current-year">2026</span> King's Place Guest House. All rights reserved.</p>
     </footer>
 
+    <dialog class="lightbox" id="lightbox" aria-label="Image preview">
+        <button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
+        <img src="" alt="">
+    </dialog>
 </body>
 </html>
