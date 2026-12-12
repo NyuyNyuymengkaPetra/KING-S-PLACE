@@ -1,0 +1,398 @@
+/* Base Reset & Smooth Scrolling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* =========================================
+   1. TOP NAVIGATION BAR
+   ========================================= */
+nav {
+    background-color: #0b2b1d;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #d4af37;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #d4af37;
+}
+
+.book-btn-nav {
+    background-color: #d4af37;
+    color: #0b2b1d;
+    padding: 8px 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================================
+   2. HERO SECTION (Uses your main building image)
+   ========================================= */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('Images/newapp.jpeg') no-repeat center center/cover;
+    background-color: #0b2b1d;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 80px;
+    color: white;
+}
+
+.hero h4 {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    background-color: #0b2b1d;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #d4af37;
+    color: #0b2b1d;
+}
+
+/* =========================================
+   3. COMBINED MAIN SECTION (Features + 3 Columns)
+   ========================================= */
+./* Standalone Features Bar Styling */
+.features-section-standalone {
+    position: relative;
+    z-index: 20;
+    margin-top: -45px; /* Pulls it up slightly over the hero section */
+    margin-bottom: 40px;
+}
+
+.features-bar {
+    background: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    width: 100%;
+}
+
+.feature-item {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0b2b1d;
+    flex: 1;
+    border-right: 1px solid #eee;
+}
+
+.feature-item:last-child {
+    border-right: none;
+}
+
+.feature-item small {
+    display: block;
+    color: #666;
+    font-weight: 400;
+    font-size: 0.75rem;
+    margin-top: 3px;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.about-text {
+    line-height: 1.6;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Apartments inside the middle column */
+.apartments-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.apartment-card .card-img {
+    height: 100px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5px;
+    color: #333;
+}
+
+.apartment-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: #444;
+    margin-top: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* Facilities inside the right column */
+.facilities-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.facility-box {
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0b2b1d;
+}
+/* 4-Column Bottom Layout Grid */
+.bottom-layout-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.8fr 1fr;
+    gap: 15px;
+    margin: 30px 0;
+    align-items: start;
+}
+
+.bottom-col {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+/* Gallery Column Thumbnails */
+.gallery-mini-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.gallery-thumb {
+    height: 50px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Location Column */
+.location-text {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.map-placeholder {
+    background: #eef2f5;
+    height: 120px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #555;
+    border: 1px dashed #ccc;
+}
+
+/* Compact Reservation Form Column */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.compact-form input, .compact-form select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.compact-form input:focus, .compact-form select:focus {
+    border-color: #0b2b1d;
+}
+
+/* Contact Column */
+.contact-details {
+    font-size: 0.85rem;
+    color: #444;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.whatsapp-btn {
+    display: block;
+    background-color: #25d366;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.social-icons a {
+    color: #0b2b1d;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* =========================================
+   6. FOOTER
+   ========================================= */
+footer {
+    background-color: #0b2b1d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+/* 1. Reset and Standalone Section Spacing */
+section {
+    padding: 60px 20px;
+    background-color: #ffffff;
+}
+
+/* Ensure sections alternate or keep clear boundaries */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 2. Properly Positioned Features Bar (No Overlapping) */
+.features-section-standalone {
+    background-color: #f9f9f9;
+    padding: 30px 20px 50px 20px; /* Gives it clean space below the hero */
+}
+
+.features-bar {
+    background: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 25px 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0b2b1d;
+    flex: 1;
+    border-right: 1px solid #eee;
+    padding: 0 10px;
+}
+
+.feature-item:last-child {
+    border-right: none;
+}
+
+.feature-item small {
+    display: block;
+    color: #666;
+    font-weight: 400;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+/* 3. About Section Clean Spacing */
+#about {
+    background-color: #ffffff;
+    padding-top: 40px; /* Prevents text crowding */
+}
