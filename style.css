@@ -571,6 +571,47 @@ section { background: transparent; }
 .approval-card > p:not(.eyebrow):not(.form-status) { margin-bottom:24px; color:var(--stone); line-height:1.7; }
 .approval-card .button { width:100%; }
 .approval-contact { display:block; margin-top:20px; color:var(--forest); text-align:center; font-size:13px; }
+.admin-page { min-height:100vh; background:var(--cream); }
+.admin-shell { max-width:1240px; margin:0 auto; padding:24px; }
+.admin-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+.admin-home-link { color:var(--forest); font-size:12px; text-decoration:none; text-transform:uppercase; letter-spacing:.08em; }
+.admin-card { padding:clamp(24px,5vw,48px); background:var(--paper); box-shadow:0 18px 50px rgba(21,38,31,.08); }
+.admin-card h1 { margin:12px 0; color:var(--forest-deep); font-family:var(--serif); font-size:clamp(36px,6vw,54px); line-height:1; }
+.admin-intro { max-width:620px; margin-bottom:28px; color:var(--stone); font-size:13px; line-height:1.7; }
+.admin-login-form label { display:block; margin-bottom:8px; color:var(--ink); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.admin-login-row { display:flex; gap:12px; max-width:680px; }
+.admin-login-row input { flex:1; min-width:0; height:52px; border:1px solid var(--line); background:white; padding:0 14px; font:inherit; }
+.admin-login-row .button { min-height:52px; }
+.admin-session { margin-top:26px; }
+.admin-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--stone); font-size:12px; }
+.admin-toolbar strong { color:var(--forest); }
+.admin-text-button { border:0; background:none; color:var(--forest); font:inherit; text-decoration:underline; cursor:pointer; }
+.admin-reservations { overflow-x:auto; }
+.admin-table { width:100%; margin-top:18px; border-collapse:collapse; text-align:left; font-size:12px; }
+.admin-table th { padding:12px 10px; color:var(--stone); font-size:9px; text-transform:uppercase; letter-spacing:.1em; border-bottom:1px solid var(--line); }
+.admin-table td { min-width:110px; padding:15px 10px; vertical-align:top; border-bottom:1px solid var(--line); color:var(--ink); }
+.admin-table td:first-child { min-width:160px; }
+.admin-table td small { display:block; margin-top:5px; color:var(--stone); font-size:10px; }
+.admin-table td a { color:var(--forest); overflow-wrap:anywhere; }
+.admin-guest-name { font-weight:700; }
+.admin-status-pill { font-size:10px; font-weight:700; text-transform:capitalize; }
+.status-pending { color:#996a17 !important; }
+.status-confirmed { color:var(--forest) !important; }
+.status-declined, .status-cancelled { color:#a33b2f !important; }
+.admin-action { margin:0 6px 6px 0; border:1px solid var(--line); padding:8px 10px; background:white; color:var(--forest); font:inherit; cursor:pointer; }
+.admin-action.approve { border-color:var(--forest); background:var(--forest); color:white; }
+.admin-action.decline { color:#a33b2f; }
+.admin-action:disabled { opacity:.55; cursor:wait; }
+.admin-empty { padding:24px 0; color:var(--stone); font-size:13px; }
+@media (max-width: 640px) {
+    .admin-shell { padding:14px; }
+    .admin-header { margin-bottom:16px; }
+    .admin-card { padding:24px 18px; }
+    .admin-login-row { flex-direction:column; }
+    .admin-login-row .button { width:100%; }
+    .admin-toolbar { align-items:flex-start; }
+    .admin-table { min-width:800px; }
+}
 .contact-card { background:var(--forest); color:white; padding:42px 38px; }
 .contact-card h2 { font-size:38px; margin:14px 0 30px; }
 .contact-list { display:flex; flex-direction:column; }

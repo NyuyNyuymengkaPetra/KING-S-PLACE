@@ -128,6 +128,35 @@ function parsePublicSiteUrl(): URL | null {
     } catch { return null; }
 }
 
+type AdminUser = { email: string };
+
+async function requireAdmin(request: Request, headers: HeadersInit): Promise<AdminUser | Response> {
+    const url = Deno.env.get("SUPABASE_URL");
+    const authorization = request.headers.get("Authorization");
+    const apiKey = request.headers.get("apikey");
+    const allowedAdmins = (Deno.env.get("ADMIN_EMAILS") ?? "")
+        .split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
+    if (!allowedAdmins.length) {
+        return json({ error: "Admin access is not configured. Contact the site administrator." }, 503, headers);
+    }
+    if (!url || !authorization || !apiKey) {
+        return json({ error: "Sign in with an authorized admin account to continue." }, 401, headers);
+    }
+
+    const authResponse = await fetch(`${url}/auth/v1/user`, {
+        headers: { apikey: apiKey, Authorization: authorization },
+    });
+    if (!authResponse.ok) {
+        return json({ error: "Your admin session is invalid or expired. Sign in again." }, 401, headers);
+    }
+    const user = await authResponse.json();
+    const email = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+    if (!email || !allowedAdmins.includes(email)) {
+        return json({ error: "This account is not authorized to access reservation management." }, 403, headers);
+    }
+    return { email };
+}
+
 Deno.serve(async (request: Request) => {
     const origin = request.headers.get("Origin") ?? "";
     if (origin && !allowedOrigins().includes(origin)) return json({ error: "Origin is not allowed." }, 403);
@@ -139,6 +168,73 @@ Deno.serve(async (request: Request) => {
         const input = await request.json() as JsonObject;
         if (!input || Array.isArray(input) || typeof input !== "object") {
             return json({ error: "Invalid request." }, 400, headers);
+        }
+
+        if (input.action === "admin-list" || input.action === "admin-decision") {
+            const admin = await requireAdmin(request, headers);
+            if (admin instanceof Response) return admin;
+
+            if (input.action === "admin-list") {
+                const reservations = await supabaseFetch(
+                    "reservations?select=id,full_name,email,phone,room_type_slug,check_in,check_out,status,created_at&order=created_at.desc&limit=200",
+                    "GET",
+                );
+                return json({ reservations }, 200, headers);
+            }
+
+            if (!validUuid(input.reservationId)
+                || (input.decision !== "confirmed" && input.decision !== "declined")) {
+                return json({ error: "Choose a valid reservation and decision." }, 400, headers);
+            }
+
+            let decisionResult: Array<{
+                guest_email: string;
+                guest_name: string;
+                room_name: string;
+                check_in: string;
+                check_out: string;
+                new_status: string;
+            }>;
+            try {
+                decisionResult = await supabaseFetch("rpc/admin_update_reservation_status", "POST", {
+                    p_reservation_id: input.reservationId,
+                    p_decision: input.decision,
+                }) as typeof decisionResult;
+            } catch (error) {
+                const dbError = error as DbError;
+                if (dbError.code === "P0001") {
+                    const message = dbError.message === "REQUEST_EXPIRED"
+                        ? "This request has expired and cannot be confirmed."
+                        : dbError.message === "ROOM_NOT_AVAILABLE"
+                        ? "No unit remains available for these dates. The request was not confirmed."
+                        : "This request has already been processed.";
+                    return json({ error: message }, 409, headers);
+                }
+                if (dbError.code === "22023") return json({ error: "The selected reservation decision is invalid." }, 400, headers);
+                throw error;
+            }
+
+            const reservation = decisionResult?.[0];
+            if (!reservation || reservation.new_status !== input.decision) {
+                throw new Error("Admin reservation decision was not saved.");
+            }
+            const email = emailSettings();
+            let guestEmail: "sent" | "not_configured" | "failed" = "not_configured";
+            if (email.key && email.sender) {
+                try {
+                    const confirmed = reservation.new_status === "confirmed";
+                    await sendEmail(email.key, email.name, email.sender, reservation.guest_email,
+                        confirmed ? "Your King's Place stay is confirmed" : "Update on your King's Place reservation request",
+                        confirmed
+                            ? `Hello ${reservation.guest_name},\n\nYour stay at King's Place Guest House is confirmed.\n\nRoom: ${reservation.room_name}\nCheck-in: ${reservation.check_in}\nCheck-out: ${reservation.check_out}\n\nWe look forward to welcoming you.\n\nKing's Place Guest House`
+                            : `Hello ${reservation.guest_name},\n\nWe are unable to accept your reservation request for ${reservation.check_in} to ${reservation.check_out} (${reservation.room_name}). Please contact us about alternative dates.\n\nKing's Place Guest House`);
+                    guestEmail = "sent";
+                } catch (error) {
+                    console.error("Admin reservation decision email failed:", error);
+                    guestEmail = "failed";
+                }
+            }
+            return json({ status: reservation.new_status, guestEmail, adminEmail: admin.email }, 200, headers);
         }
 
         if (input.action === "decision") {

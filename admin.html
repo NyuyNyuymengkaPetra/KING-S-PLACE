@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#10372d">
+    <title>Reservation Admin | King's Place</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="booking-config.js"></script>
+    <script defer src="admin.js"></script>
+</head>
+<body class="admin-page">
+    <main class="admin-shell">
+        <header class="admin-header">
+            <a class="brand" href="index.html" aria-label="King's Place home">
+                <span class="brand-mark" aria-hidden="true">KP</span>
+                <span class="brand-copy"><strong>King's Place</strong><small>Guest House</small></span>
+            </a>
+            <a class="admin-home-link" href="index.html">View website</a>
+        </header>
+
+        <section class="admin-card" aria-labelledby="admin-title">
+            <p class="section-kicker">Private staff area</p>
+            <h1 id="admin-title">Reservation requests</h1>
+            <p class="admin-intro">Sign in with an authorized staff email to review, approve, or decline pending requests.</p>
+
+            <form id="admin-login-form" class="admin-login-form">
+                <label for="admin-email">Staff email</label>
+                <div class="admin-login-row">
+                    <input id="admin-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+                    <button class="button button-gold" type="submit">Send sign-in link</button>
+                </div>
+            </form>
+            <p id="admin-status" class="form-status" role="status" aria-live="polite"></p>
+
+            <section id="admin-session" class="admin-session" hidden aria-label="Reservation management">
+                <div class="admin-toolbar">
+                    <p>Signed in as <strong id="admin-user-email"></strong></p>
+                    <button id="admin-sign-out" class="admin-text-button" type="button">Sign out</button>
+                </div>
+                <div id="admin-reservations" class="admin-reservations" aria-live="polite"></div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
