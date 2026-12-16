@@ -3,191 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="King's Place Guest House offers comfortable furnished apartments in Damas, Yaounde, Cameroon.">
-    <title>King's Place Guest House</title>
+    <meta name="theme-color" content="#10372d">
+    <meta name="description" content="King's Place Guest House — a comfortable and luxurious stay in Damas, Yaoundé.">
+    <title>King's Place Guest House | Damas, Yaoundé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="booking-config.js" defer></script>
-    <script src="script.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <nav class="navbar" aria-label="Main navigation">
-        <div class="logo-area">
-            <a href="#home" aria-label="King's Place home"><span aria-hidden="true">👑</span> KING'S PLACE</a>
-        </div>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-            <span class="sr-only">Toggle navigation</span>
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#apartments">Our Apartments</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#reserve">Reservation & Contact</a></li>
-        </ul>
-        <a href="#reserve" class="book-btn-nav">Book an Apartment</a>
-    </nav>
+    <header class="site-header" id="top">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="brand" href="#home" aria-label="King's Place home">
+                <span class="brand-mark" aria-hidden="true">KP</span>
+                <span class="brand-copy"><strong>King's Place</strong><small>Guest House</small></span>
+            </a>
 
-    <main id="main-content">
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <p class="eyebrow">WELCOME TO</p>
-                <h1>King's Place Guest House</h1>
-                <p>Your comfort, our priority. Enjoy a peaceful and comfortable stay with fully equipped apartments, modern amenities, and attentive service.</p>
-                <a href="#reserve" class="btn-primary">Book an Apartment</a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a class="active" href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#apartments">Apartments</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reserve">Contact</a></li>
+            </ul>
+
+            <a class="nav-cta" href="#reserve">Reserve your stay</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero" aria-label="Welcome to King's Place">
+            <div class="hero-overlay"></div>
+            <div class="hero-content reveal">
+                <p class="eyebrow"><span></span> Welcome to King's Place</p>
+                <h1>Comfort, elegance<br><em>and peace of mind.</em></h1>
+                <p class="hero-description">A calm, luxurious sanctuary in Damas, Yaoundé for business stays, family holidays and quiet getaways.</p>
+                <div class="hero-actions">
+                    <a class="button button-gold" href="#reserve">Book an apartment</a>
+                    <a class="text-link" href="#apartments">Explore our stay <span aria-hidden="true">→</span></a>
+                </div>
             </div>
+            <a class="scroll-cue" href="#about" aria-label="Scroll to about section"><span></span></a>
         </section>
 
-        <section class="features-section" aria-label="Guest house highlights">
+        <section class="features-section" aria-label="Property highlights">
             <div class="section-container">
-                <div class="features-bar">
-                    <div class="feature-item"><span aria-hidden="true">📶</span> Free WiFi<small>Stay connected</small></div>
-                    <div class="feature-item"><span aria-hidden="true">🏊</span> Swimming Pool<small>Relax and unwind</small></div>
-                    <div class="feature-item"><span aria-hidden="true">🛡️</span> 24/7 Security<small>Attentive on-site security</small></div>
-                    <div class="feature-item"><span aria-hidden="true">👥</span> Friendly Staff<small>Always ready to help</small></div>
-                    <div class="feature-item"><span aria-hidden="true">🚗</span> Accessible Road<small>Easy to reach</small></div>
+                <div class="features-bar reveal">
+                    <div class="feature-item"><span class="feature-icon" aria-hidden="true">⌁</span><div><strong>Free WiFi</strong><small>Stay connected</small></div></div>
+                    <div class="feature-item"><span class="feature-icon" aria-hidden="true">~</span><div><strong>Swimming Pool</strong><small>Relax & unwind</small></div></div>
+                    <div class="feature-item"><span class="feature-icon" aria-hidden="true">◆</span><div><strong>24/7 Security</strong><small>Guard man on site</small></div></div>
+                    <div class="feature-item"><span class="feature-icon" aria-hidden="true">♙</span><div><strong>Good Staff</strong><small>Always ready to help</small></div></div>
+                    <div class="feature-item"><span class="feature-icon" aria-hidden="true">⌖</span><div><strong>Accessible Road</strong><small>Easy to reach</small></div></div>
                 </div>
             </div>
         </section>
 
-        <section id="about">
-            <div class="section-container about-container">
-                <h2 class="section-title">About King's Place</h2>
-                <div class="about-card">
-                    <p>
-                    King's Place is a premier modern guest house proudly owned by Kingsley Tita, based in the United States of America (Maryland). Situated in the serene and accessible neighborhood of Damas, Yaoundé, we provide a safe, exceptionally comfortable, and luxurious sanctuary for both local and international travelers.
-                    </p>
-                    <p>
-                    Whether you are visiting for business, a family holiday, or a quiet couples' getaway, our properties are meticulously designed to make you feel right at home. We combine world-class hospitality standards with local warmth, featuring fully equipped private apartments, stable electricity backed by heavy-duty generators, abundant clean water supply, and round-the-clock professional security.
-                    </p>
-                    <p>
-                    At King's Place Guest House, your ultimate satisfaction and peace of mind remain our highest priority from the moment you check in to the day you depart.
-                    </p>
+        <section id="about" class="about-section">
+            <div class="section-container about-grid">
+                <div class="about-image-wrap reveal">
+                    <img src="Images/main building.jpeg" alt="The main building at King's Place Guest House">
+                    <div class="experience-badge"><strong>Premium</strong><span>Guest House</span></div>
+                </div>
+                <div class="about-content reveal">
+                    <p class="section-kicker">About King's Place</p>
+                    <h2>A considered stay in the heart of Yaoundé</h2>
+                    <p>King's Place is a premier modern guest house owned by Kingsley Tita and based in Maryland, United States. Situated in the serene and accessible neighborhood of Damas, Yaoundé, we provide a safe, comfortable and luxurious sanctuary for local and international travelers.</p>
+                    <p>Whether you are visiting for business, a family holiday or a quiet couples' getaway, our properties are designed to make you feel right at home.</p>
+                    <div class="about-notes">
+                        <div><span>01</span><p><strong>Comfort focused</strong><br>Fully equipped private apartments</p></div>
+                        <div><span>02</span><p><strong>Peace of mind</strong><br>Round-the-clock professional security</p></div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="apartments">
+        <section id="apartments" class="apartments-section">
             <div class="section-container">
-                <h2 class="section-title">Our Apartments</h2>
-                <p class="section-subtitle">Choose from our collection of comfortable apartments, a studio, and single rooms.</p>
-                <div class="apartments-grid">
-                    <article class="apartment-card">
-                        <img src="Images/bigappartment.jpeg" alt="Spacious apartment living area" loading="lazy">
-                        <h3><span aria-hidden="true">🏠</span> Large Apartment <small>2 units · 2 bedrooms · big parlour · 2 toilets · equipped kitchen</small></h3>
+                <div class="section-heading reveal">
+                    <div><p class="section-kicker">Accommodation</p><h2>Spaces made for your stay</h2></div>
+                    <p>Fully equipped apartments with everything you need.</p>
+                </div>
+
+                <div class="apartment-grid">
+                    <article class="apartment-card reveal">
+                        <div class="card-image"><img src="Images/bed.jpeg" alt="Two-bedroom apartment"><span>Featured</span></div>
+                        <div class="card-body"><p class="card-label">Apartment 01</p><h3>2 Bedrooms</h3><a href="#reserve" aria-label="Reserve the 2 Bedrooms apartment">Reserve this space <span>→</span></a></div>
                     </article>
-                    <article class="apartment-card">
-                        <img src="Images/bed.jpeg" alt="Smaller apartment interior" loading="lazy">
-                        <h3><span aria-hidden="true">🏠</span> Smaller Apartment <small>2 units</small></h3>
+                    <article class="apartment-card reveal">
+                        <div class="card-image"><img src="Images/bigappartment.jpeg" alt="Apartment with a big parlour"></div>
+                        <div class="card-body"><p class="card-label">Apartment 02</p><h3>Big Parlour</h3><a href="#reserve" aria-label="Reserve the Big Parlour apartment">Reserve this space <span>→</span></a></div>
                     </article>
-                    <article class="apartment-card">
-                        <img src="Images/2bedroom.jpeg" alt="Studio apartment interior" loading="lazy">
-                        <h3><span aria-hidden="true">🛋️</span> Studio <small>1 unit · bedroom, parlour & kitchen</small></h3>
-                    </article>
-                    <article class="apartment-card">
-                        <img src="Images/room.jpeg" alt="Single guest room" loading="lazy">
-                        <h3><span aria-hidden="true">🛏️</span> Single Room <small>2 units · kitchen & toilet</small></h3>
+                    <article class="apartment-card reveal">
+                        <div class="card-image"><img src="Images/dinning.jpeg" alt="Fully equipped dining and kitchen area"></div>
+                        <div class="card-body"><p class="card-label">Apartment 03</p><h3>Fully Equipped Kitchen</h3><a href="#reserve" aria-label="Reserve the Fully Equipped Kitchen apartment">Reserve this space <span>→</span></a></div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section id="facilities">
-            <div class="section-container">
-                <h2 class="section-title">Our Facilities</h2>
-                <div class="facilities-grid">
-                    <div class="facility-item"><span aria-hidden="true">📶</span> Free WiFi</div>
-                    <div class="facility-item"><span aria-hidden="true">🏊</span> Swimming Pool</div>
-                    <div class="facility-item"><span aria-hidden="true">⚡</span> Generator</div>
-                    <div class="facility-item"><span aria-hidden="true">🅿️</span> Secure Parking</div>
-                    <div class="facility-item"><span aria-hidden="true">🛡️</span> 24/7 Security</div>
-                    <div class="facility-item"><span aria-hidden="true">👥</span> Friendly Staff</div>
+        <section id="facilities" class="facilities-section">
+            <div class="section-container facilities-layout">
+                <div class="facilities-intro reveal">
+                    <p class="section-kicker light">Guest facilities</p>
+                    <h2>Everything for a smooth and comfortable stay</h2>
+                    <p>Thoughtful essentials and dependable services throughout your visit.</p>
+                </div>
+                <div class="facility-grid reveal">
+                    <div class="facility-card"><span>⌁</span><h3>Free WiFi</h3><p>Stay connected</p></div>
+                    <div class="facility-card"><span>~</span><h3>Swimming Pool</h3><p>Relax and unwind</p></div>
+                    <div class="facility-card"><span>ϟ</span><h3>Generator</h3><p>Stable electricity</p></div>
+                    <div class="facility-card"><span>P</span><h3>Secure Parking</h3><p>Safe vehicle parking</p></div>
+                    <div class="facility-card"><span>◆</span><h3>24/7 Security</h3><p>Peace of mind</p></div>
+                    <div class="facility-card"><span>♙</span><h3>Good Staff</h3><p>Here to help</p></div>
                 </div>
             </div>
         </section>
 
-        <section id="gallery">
+        <section id="gallery" class="gallery-section">
             <div class="section-container">
-                <h2 class="section-title">Gallery</h2>
-                <p class="section-subtitle">Take a look at some of our beautiful spaces.</p>
+                <div class="section-heading reveal">
+                    <div><p class="section-kicker">Inside King's Place</p><h2>A closer look</h2></div>
+                    <p>Discover the rooms and spaces that await you.</p>
+                </div>
                 <div class="gallery-grid">
-                    <button class="gallery-item" type="button" data-full="Images/main building.jpeg" aria-label="View main building"><img src="Images/main building.jpeg" alt="King's Place main building" loading="lazy"></button>
-                    <button class="gallery-item" type="button" data-full="Images/room.jpeg" aria-label="View guest room"><img src="Images/room.jpeg" alt="Comfortable guest room" loading="lazy"></button>
-                    <button class="gallery-item" type="button" data-full="Images/toilette.jpeg" aria-label="View bathroom"><img src="Images/toilette.jpeg" alt="Clean bathroom" loading="lazy"></button>
-                    <button class="gallery-item" type="button" data-full="Images/ba.jpeg" aria-label="View apartment area"><img src="Images/ba.jpeg" alt="Apartment interior" loading="lazy"></button>
+                    <button class="gallery-item gallery-tall reveal" type="button" data-full="Images/main building.jpeg" aria-label="View main building image"><img src="Images/main building.jpeg" alt="King's Place main building"></button>
+                    <button class="gallery-item reveal" type="button" data-full="Images/room.jpeg" aria-label="View room image"><img src="Images/room.jpeg" alt="Guest room"></button>
+                    <button class="gallery-item reveal" type="button" data-full="Images/toilette.jpeg" aria-label="View bathroom image"><img src="Images/toilette.jpeg" alt="Bathroom"></button>
+                    <button class="gallery-item reveal" type="button" data-full="Images/dinn2.jpeg" aria-label="View dining area image"><img src="Images/dinn2.jpeg" alt="Dining area"></button>
+                    <button class="gallery-item reveal" type="button" data-full="Images/kitchen.jpeg" aria-label="View kitchen image"><img src="Images/kitchen.jpeg" alt="Kitchen"></button>
                 </div>
             </div>
         </section>
 
-        <section id="reserve">
-            <div class="section-container reservation-grid">
-                <div class="reservation-card">
-                    <h2 class="section-title">Make a Reservation</h2>
-                    <p class="section-subtitle">Check availability and request a stay. Requests are pending until confirmed by our team.</p>
+        <section id="reserve" class="reservation-section">
+            <div class="section-container reservation-layout">
+                <div class="reservation-card reveal">
+                    <p class="section-kicker">Reservation request</p>
+                    <h2>Plan your stay</h2>
+                    <p class="form-intro">Complete the details below and our team will respond to your request.</p>
                     <form id="reservation-form">
                         <div class="form-row">
-                            <label>Full Name *
-                                <input type="text" name="name" autocomplete="name" required>
-                            </label>
-                            <label>Email Address *
-                                <input type="email" name="email" autocomplete="email" required>
-                            </label>
+                            <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Enter your full name" required></div>
+                            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
                         </div>
                         <div class="form-row">
-                            <label>Phone Number *
-                                <input type="tel" name="phone" autocomplete="tel" required>
-                            </label>
-                            <label>Room Type *
-                                <select name="room" id="room-type" required>
-                                    <option value="">Loading options...</option>
-                                    <option value="large-apartment">Large Apartment (2 units)</option>
-                                    <option value="smaller-apartment">Smaller Apartment (2 units)</option>
-                                    <option value="studio">Studio (1 unit)</option>
-                                    <option value="single-room">Single Room (2 units)</option>
-                                </select>
-                            </label>
+                            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" required></div>
+                            <div class="field"><label for="room">Room type</label><select id="room" name="room" required><option value="" selected disabled>Select a space</option><option value="two-bedrooms">2 Bedrooms</option><option value="big-parlour">Big Parlour</option><option value="fully-equipped-kitchen">Fully Equipped Kitchen</option></select></div>
                         </div>
                         <div class="form-row">
-                            <label>Check-in *
-                                <input type="date" name="checkin" id="checkin" required>
-                            </label>
-                            <label>Check-out *
-                                <input type="date" name="checkout" id="checkout" required>
-                            </label>
+                            <div class="field"><label for="checkin">Check-in</label><input id="checkin" name="checkin" type="date" required></div>
+                            <div class="field"><label for="checkout">Check-out</label><input id="checkout" name="checkout" type="date" required></div>
                         </div>
-                        <label>Additional requests
-                            <textarea name="message" rows="4" placeholder="Number of guests or special requests"></textarea>
-                        </label>
-                        <p id="availability-status" class="availability-status" role="status" aria-live="polite">Choose dates to check availability.</p>
-                        <div id="turnstile-container" class="turnstile-container"></div>
-                        <button type="submit" class="btn-primary submit-btn">Send Reservation Request</button>
-                        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                        <div id="turnstile-container" class="turnstile-container" aria-label="Spam protection verification"></div>
+                        <button class="button button-gold form-submit" type="submit">Send reservation request <span>→</span></button>
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                     </form>
-                    <p class="booking-fallback">Online booking setup is pending? <a href="mailto:kingsofplace@yahoo.com?subject=Reservation%20inquiry">Send an email inquiry</a>.</p>
                 </div>
 
-                <aside class="contact-card">
-                    <h2>Contact Us</h2>
-                    <p>We are available to answer your inquiries and help plan your stay.</p>
-                    <ul>
-                        <li><span aria-hidden="true">📍</span><strong>Address</strong><br>Damas, Yaoundé, Cameroon</li>
-                        <li><span aria-hidden="true">✉️</span><strong>Email</strong><br><a href="mailto:kingsofplace@yahoo.com">kingsofplace@yahoo.com</a></li>
-                    </ul>
-                    <a class="email-btn" href="mailto:kingsofplace@yahoo.com?subject=Reservation%20inquiry">Send an Email</a>
+                <aside class="contact-card reveal">
+                    <p class="section-kicker light">Contact us</p>
+                    <h2>We look forward to welcoming you</h2>
+                    <div class="contact-list">
+                        <div><span aria-hidden="true">⌖</span><p><small>Address</small><strong>Damas, Yaoundé<br>Cameroon</strong></p></div>
+                        <div><span aria-hidden="true">☎</span><p><small>Phone</small><strong>+237 ... <em>(WhatsApp)</em></strong></p></div>
+                        <div><span aria-hidden="true">✉</span><p><small>Email</small><strong>kingsofplace@yahoo.com</strong></p></div>
+                    </div>
+                    <a class="whatsapp-button" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">●</span> Chat on WhatsApp</a>
                 </aside>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; <span id="current-year">2026</span> King's Place Guest House. All rights reserved.</p>
+        <div class="section-container footer-inner">
+            <a class="brand footer-brand" href="#home"><span class="brand-mark">KP</span><span class="brand-copy"><strong>King's Place</strong><small>Guest House</small></span></a>
+            <p>&copy; 2026 King's Place Guest House. All rights reserved.</p>
+            <a class="back-to-top" href="#top">Back to top <span>↑</span></a>
+        </div>
     </footer>
 
-    <dialog class="lightbox" id="lightbox" aria-label="Image preview">
-        <button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
-        <img src="" alt="">
+    <dialog class="lightbox" id="lightbox" aria-label="Property image viewer">
+        <button type="button" class="lightbox-close" aria-label="Close image viewer">×</button>
+        <img id="lightbox-image" src="" alt="">
     </dialog>
+
+    <script src="booking-config.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

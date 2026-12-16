@@ -1,102 +1,48 @@
-# Supabase booking setup
+# Supabase booking deployment
 
-The site now supports live availability, reservation requests, email receipts, and staff approval links. A reservation is **not confirmed** until a staff member approves it. Pending requests count against availability until staff approve or decline them.
+The public site sends reservation requests to the `booking` Edge Function. Turnstile verification is mandatory. The function calls the database with its server-side service-role key and creates a `pending` reservation; staff approval is still required before a stay is confirmed.
 
-## Inventory seeded by the migration
+## Project and public browser settings
 
-The database is initialized with:
+The public settings in `booking-config.js` point to Supabase project `trctaokmpnztwfrtpegh`. They contain only the project's publishable/anon key and Cloudflare Turnstile site key. These browser-visible values are not secrets. Never put a Supabase service-role key, Brevo API key, or Turnstile secret in a frontend file.
 
-| Room type | Units |
-| --- | ---: |
-| Large Apartment | 2 |
-| Smaller Apartment | 2 |
-| Studio | 1 |
-| Single Room | 2 |
+The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project page URL is `https://nyuynyuymengkapetra.github.io/KING-S-PLACE/`.
 
-Descriptions are based on the details provided. Update `public.room_types` in Supabase if the smaller-apartment details or any inventory changes.
+## Required one-time setup
 
-## 1. Create and link a Supabase project
+1. In Cloudflare Turnstile, ensure the widget site key in `booking-config.js` is active and its allowed hostname includes `nyuynyuymengkapetra.github.io` (hostname only, no path). Keep the matching Turnstile secret key private.
+2. In Brevo, verify the sender domain and sender address. Reservation submission currently requires Brevo configuration so that the owner receives the existing approve/decline links.
+3. In Supabase, link the project and inspect migration history before applying any SQL. The verified remote ledger has the baseline migration `20261212000000` applied; `20261215000000` and later migrations were pending at the last check. Preserve applied migration files and use forward-only migrations. Deploying the Edge Function does not apply SQL migrations.
 
-Install the Supabase CLI, create a project, then from the repository root run:
+   ```sh
+   supabase login
+   supabase link --project-ref trctaokmpnztwfrtpegh
+   supabase migration list --project-ref trctaokmpnztwfrtpegh
+   supabase functions deploy booking
+   ```
 
-```sh
-supabase login
-supabase link --project-ref YOUR_PROJECT_REF
-supabase db push
-```
+4. Set the Edge Function secrets in Supabase (never in `.env`, HTML, or JavaScript):
 
-The migration creates the room inventory, private reservation records, date-overlap availability checks, and transaction-safe booking/approval functions. Reservation data is not readable by anonymous website visitors.
+   ```sh
+   supabase secrets set \
+     ALLOWED_ORIGINS="https://nyuynyuymengkapetra.github.io" \
+     PUBLIC_SITE_URL="https://nyuynyuymengkapetra.github.io/KING-S-PLACE/" \
+     TURNSTILE_SECRET_KEY="YOUR_TURNSTILE_SECRET" \
+     BREVO_API_KEY="YOUR_BREVO_API_KEY" \
+     BREVO_SENDER_NAME="King's Place Guest House" \
+     BREVO_SENDER_EMAIL="YOUR_VERIFIED_SENDER_ADDRESS" \
+   OWNER_EMAIL="kingsofplace@yahoo.com" \
+   ADMIN_EMAILS="AUTHORIZED_STAFF_EMAILS_COMMA_SEPARATED"
+   ```
 
-## 2. Configure email and spam protection
+   Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the Edge Function runtime. Do not copy the service-role key into this repository.
 
-1. Create a Cloudflare Turnstile widget for the website hostname. Keep its **site key** public; its **secret key** is server-only.
-2. Verify a sender domain in Brevo and authenticate the sender address you plan to use.
-3. Configure Supabase Edge Function secrets (replace the example values):
+5. In Supabase Table Editor, review `public.room_types`. The migration adds the three public website room choices without deleting or overwriting existing categories. Their initial capacity is conservatively set to one unit each; adjust capacity only to match verified real inventory before accepting public bookings.
 
-```sh
-supabase secrets set \
-  ALLOWED_ORIGINS="https://YOUR_PUBLIC_DOMAIN" \
-  PUBLIC_SITE_URL="https://YOUR_PUBLIC_DOMAIN" \
-  TURNSTILE_SECRET_KEY="YOUR_TURNSTILE_SECRET" \
-  BREVO_API_KEY="YOUR_BREVO_API_KEY" \
-  BREVO_SENDER_NAME="King's Place Guest House" \
-  BREVO_SENDER_EMAIL="bookings@YOUR_VERIFIED_DOMAIN" \
-  OWNER_EMAIL="kingsofplace@yahoo.com"
-```
+6. To use the private web dashboard, enable Supabase Auth email sign-in, ensure each authorized staff address already has an account, and add `https://YOUR_PUBLIC_DOMAIN/admin.html` to the Auth redirect URL allowlist. Keep `ADMIN_EMAILS` restricted to staff accounts. The dashboard reads and changes reservations only through the Edge Function; anonymous browser clients do not receive reservation-table access.
 
-For local testing, add `http://localhost:8000` or `http://127.0.0.1:8000` to `ALLOWED_ORIGINS`. Separate multiple origins with commas. Supabase provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function runtime.
+## Approval and data access
 
-Deploy the function:
+Reservations are stored with `pending` status and count against availability. The owner email contains one-time approve/decline links; authorized staff can also review and decide requests in `admin.html`. Only the server Edge Function can execute the `SECURITY DEFINER` booking and approval RPCs; anonymous and authenticated clients retain no table access, and RLS remains enabled. Approval emails require the Brevo secrets above.
 
-```sh
-supabase functions deploy booking
-```
-
-## 3. Set public website configuration
-
-In `booking-config.js`, set the Supabase project URL, the project's public `anon` key, and the Turnstile **site key**:
-
-```js
-window.KINGS_PLACE_CONFIG = Object.freeze({
-    supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
-    supabaseAnonKey: "YOUR_PUBLIC_ANON_KEY",
-    turnstileSiteKey: "YOUR_TURNSTILE_SITE_KEY",
-});
-```
-
-The anon key and Turnstile site key are intended for public browser use. **Never** put the Supabase service-role key, Brevo API key, Turnstile secret, or Twilio auth token in this file or any other browser-delivered file.
-
-Deploy the static site over HTTPS. The configured `PUBLIC_SITE_URL` must be its origin, without a trailing slash. Owner approval links point to `booking-approval.html`.
-
-## 4. Approving and managing requests
-
-- Brevo sends the owner an email with one-time **Approve** and **Decline** links.
-- The guest receives an email receipt when the request is stored. After staff approval or decline, the guest is automatically emailed the decision.
-- Requests in `pending` status temporarily reserve inventory. Review pending requests promptly; approve/decline links are single-use.
-- Pending requests do not expire automatically. A request cannot be approved after its check-in date; decline stale requests to clear their status.
-- If an email fails, the request remains stored. Check the Supabase Edge Function logs and contact the guest directly as needed.
-- Staff can inspect reservations in the Supabase Table Editor. If changing a status directly there instead of using an approval link, contact the guest manually; direct table edits do not send a decision email.
-
-## 5. Optional SMS or WhatsApp notifications
-
-To notify a business-owned phone through Twilio, configure all four server-side secrets:
-
-```sh
-supabase secrets set \
-  TWILIO_ACCOUNT_SID="YOUR_ACCOUNT_SID" \
-  TWILIO_AUTH_TOKEN="YOUR_AUTH_TOKEN" \
-  TWILIO_FROM="+15551234567" \
-  TWILIO_TO="+237XXXXXXXXX"
-```
-
-For WhatsApp, use `whatsapp:+<number>` for both `TWILIO_FROM` and `TWILIO_TO`, with an approved Twilio WhatsApp sender and any required templates/recipient opt-in. SMS/WhatsApp is optional and does not block saving a booking if Twilio is unavailable.
-
-## Local preview
-
-With the site configuration filled in and the function allowing the local origin:
-
-```sh
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000`. Keep all server secrets in Supabase Function Secrets; do not add them to `.env` values used by the static site.
+If setup is incomplete or a provider rejects a request, the form displays an error and does not claim the reservation was saved. No test reservation is inserted during deployment checks; verify in Supabase using a real, authorized test request and remove test data only through your normal data-management process.
