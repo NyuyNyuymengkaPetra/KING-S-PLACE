@@ -560,6 +560,17 @@ section { background: transparent; }
 .form-submit { width:100%; margin-top:4px; }
 .form-submit span { margin-left:12px; }
 .form-status { min-height:18px; margin-top:10px; text-align:center; color:var(--forest); font-size:12px; }
+.turnstile-container { min-height:65px; margin:12px 0 8px; overflow:hidden; }
+.form-status[data-state="error"] { color:#a33b2f; }
+.form-status[data-state="success"] { color:var(--forest); }
+.form-submit:disabled { opacity:.65; cursor:wait; }
+@media (max-width: 420px) { .turnstile-container { margin-left:-2px; transform-origin:left top; } }
+.approval-page { min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--cream); }
+.approval-card { width:min(620px,100%); padding:clamp(28px,6vw,52px); background:var(--paper); box-shadow:0 18px 50px rgba(21,38,31,.10); }
+.approval-card h1 { margin:16px 0; color:var(--forest-deep); font-family:var(--serif); font-size:clamp(32px,7vw,48px); line-height:1.05; }
+.approval-card > p:not(.eyebrow):not(.form-status) { margin-bottom:24px; color:var(--stone); line-height:1.7; }
+.approval-card .button { width:100%; }
+.approval-contact { display:block; margin-top:20px; color:var(--forest); text-align:center; font-size:13px; }
 .contact-card { background:var(--forest); color:white; padding:42px 38px; }
 .contact-card h2 { font-size:38px; margin:14px 0 30px; }
 .contact-list { display:flex; flex-direction:column; }
