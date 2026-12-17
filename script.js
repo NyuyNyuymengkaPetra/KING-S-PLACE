@@ -121,10 +121,11 @@ const renderRoomCards = rooms => {
         image.alt = room.name;
         image.loading = 'lazy';
         imageWrap.append(image);
-        if (room.available_tonight < 1) {
+        if (room.available_tonight < room.capacity) {
             const badge = document.createElement('span');
-            badge.className = 'badge-booked';
-            badge.textContent = 'Fully booked tonight';
+            const full = room.available_tonight < 1;
+            badge.className = full ? 'badge-booked' : 'badge-partial';
+            badge.textContent = full ? 'Fully booked tonight' : `${room.available_tonight} of ${room.capacity} left tonight`;
             imageWrap.append(badge);
         }
 
@@ -140,6 +141,26 @@ const renderRoomCards = rooms => {
         const units = `${room.capacity} ${room.capacity === 1 ? 'unit' : 'units'}`;
         text.textContent = room.description ? `${units} · ${room.description}` : units;
         body.append(label, title, text);
+
+        const booked = Array.isArray(room.booked_nights) ? room.booked_nights : [];
+        if (booked.length) {
+            const list = document.createElement('p');
+            list.className = 'card-booked';
+            const heading = document.createElement('strong');
+            heading.textContent = 'Booked soon: ';
+            list.append(heading);
+            const shown = booked.slice(0, 6);
+            shown.forEach((night, i) => {
+                const chip = document.createElement('span');
+                chip.className = night.available < 1 ? 'night-chip full' : 'night-chip';
+                const date = new Date(`${night.date}T00:00:00`);
+                const label = date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+                chip.textContent = night.available < 1 ? `${label} · full` : `${label} · ${night.available} left`;
+                list.append(chip);
+            });
+            if (booked.length > shown.length) list.append(` +${booked.length - shown.length} more`);
+            body.append(list);
+        }
 
         const price = formatPrice(room.price_per_night, room.currency);
         if (price) {

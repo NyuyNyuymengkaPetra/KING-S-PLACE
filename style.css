@@ -524,6 +524,11 @@ section { background: transparent; }
 .card-price { margin:0 0 18px; color:var(--stone); font-size:13px; }
 .card-price strong { color:var(--forest); font-size:17px; }
 .card-image .badge-booked { left:auto; right:17px; background:#a33b2f; color:#fff; }
+.card-image .badge-partial { left:auto; right:17px; background:var(--gold); color:var(--forest-deep); }
+.card-booked { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 14px; color:var(--stone); font-size:11px; }
+.card-booked strong { color:var(--ink); font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+.night-chip { padding:3px 8px; background:var(--cream); color:var(--forest); font-size:11px; }
+.night-chip.full { background:#f6e3e0; color:#a33b2f; font-weight:700; }
 .field-note { display:block; min-height:16px; margin-top:6px; color:var(--stone); font-size:11px; }
 .card-text { color:var(--muted, #5d6b64); font-size:14px; line-height:1.6; margin:0 0 18px; }
 .card-body a { color:var(--ink); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; font-size:10px; font-weight:700; }
