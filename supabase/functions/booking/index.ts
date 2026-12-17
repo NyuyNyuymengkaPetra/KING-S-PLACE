@@ -90,9 +90,22 @@ async function verifyTurnstile(token: unknown, secret: string, ip: string | null
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body,
     });
-    if (!response.ok) return false;
+    if (!response.ok) {
+        console.error(`Turnstile siteverify HTTP ${response.status}`);
+        return false;
+    }
     const result = await response.json();
-    return result.success === true && result.hostname === hostname && result.action === "reservation";
+    const passed = result.success === true && result.hostname === hostname && result.action === "reservation";
+    if (!passed) {
+        console.error("Turnstile verification rejected:", JSON.stringify({
+            success: result.success,
+            errorCodes: result["error-codes"],
+            hostname: result.hostname,
+            expectedHostname: hostname,
+            action: result.action,
+        }));
+    }
+    return passed;
 }
 
 async function sendEmail(apiKey: string, senderName: string, senderEmail: string, to: string,
