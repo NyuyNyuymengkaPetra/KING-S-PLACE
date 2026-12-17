@@ -6,10 +6,10 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#10372d">
     <title>Reservation Admin | King's Place</title>
-    <link rel="stylesheet" href="style.css?v=20261217">
+    <link rel="stylesheet" href="style.css?v=20261218">
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script defer src="booking-config.js?v=20261217"></script>
-    <script defer src="admin.js?v=20261217"></script>
+    <script defer src="booking-config.js?v=20261218"></script>
+    <script defer src="admin.js?v=20261218"></script>
 </head>
 <body class="admin-page">
     <main class="admin-shell">
@@ -23,8 +23,8 @@
 
         <section class="admin-card" aria-labelledby="admin-title">
             <p class="section-kicker">Private staff area</p>
-            <h1 id="admin-title">Reservation requests</h1>
-            <p class="admin-intro">Sign in with an authorized staff email to review, approve, or decline pending requests.</p>
+            <h1 id="admin-title">King's Place admin</h1>
+            <p class="admin-intro">Sign in with an authorized staff email to see the business summary, manage reservations, and edit lodgings and prices.</p>
 
             <form id="admin-login-form" class="admin-login-form">
                 <label for="admin-email">Staff email</label>
@@ -40,7 +40,68 @@
                     <p>Signed in as <strong id="admin-user-email"></strong></p>
                     <button id="admin-sign-out" class="admin-text-button" type="button">Sign out</button>
                 </div>
-                <div id="admin-reservations" class="admin-reservations" aria-live="polite"></div>
+                <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                    <button class="admin-tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+                    <button class="admin-tab" type="button" role="tab" id="tab-reservations" aria-controls="panel-reservations" aria-selected="false" tabindex="-1">Reservations</button>
+                    <button class="admin-tab" type="button" role="tab" id="tab-lodgings" aria-controls="panel-lodgings" aria-selected="false" tabindex="-1">Lodgings &amp; prices</button>
+                </div>
+
+                <div id="panel-overview" class="admin-panel" role="tabpanel" aria-labelledby="tab-overview">
+                    <div id="admin-overview" aria-live="polite"></div>
+                </div>
+
+                <div id="panel-reservations" class="admin-panel" role="tabpanel" aria-labelledby="tab-reservations" hidden>
+                    <div id="admin-reservations" class="admin-reservations" aria-live="polite"></div>
+                </div>
+
+                <div id="panel-lodgings" class="admin-panel" role="tabpanel" aria-labelledby="tab-lodgings" hidden>
+                    <div class="admin-panel-head">
+                        <p>Lodgings shown here appear on the website. Hidden lodgings stay saved but are not offered to guests.</p>
+                        <button id="lodging-add" class="button button-gold" type="button">Add lodging</button>
+                    </div>
+
+                    <form id="lodging-form" class="lodging-form" hidden novalidate>
+                        <h2 id="lodging-form-title">Add lodging</h2>
+                        <input type="hidden" name="slug">
+                        <input type="hidden" name="imageUrl">
+                        <div class="lodging-grid">
+                            <label>Name
+                                <input name="name" type="text" maxlength="80" required placeholder="e.g. Garden Studio">
+                            </label>
+                            <label>Units available
+                                <input name="capacity" type="number" min="1" max="100" step="1" required value="1">
+                            </label>
+                            <label>Price per night
+                                <input name="pricePerNight" type="number" min="0" step="any" placeholder="e.g. 25000">
+                            </label>
+                            <label>Currency
+                                <select name="currency">
+                                    <option value="XAF">FCFA (XAF)</option>
+                                    <option value="USD">US dollar (USD)</option>
+                                    <option value="EUR">Euro (EUR)</option>
+                                </select>
+                            </label>
+                            <label class="lodging-wide">Description
+                                <textarea name="description" rows="3" maxlength="1000" placeholder="Bedrooms, parlour, kitchen, toilets…"></textarea>
+                            </label>
+                            <div class="lodging-wide lodging-photo">
+                                <img id="lodging-photo-preview" alt="" hidden>
+                                <label>Photo (JPG, PNG or WebP, up to 3 MB)
+                                    <input id="lodging-photo" type="file" accept="image/jpeg,image/png,image/webp">
+                                </label>
+                            </div>
+                            <label class="lodging-check lodging-wide">
+                                <input name="isActive" type="checkbox" checked> Show on the website
+                            </label>
+                        </div>
+                        <div class="lodging-actions">
+                            <button class="button button-gold" type="submit">Save lodging</button>
+                            <button id="lodging-cancel" class="admin-text-button" type="button">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div id="admin-lodgings" aria-live="polite"></div>
+                </div>
             </section>
         </section>
     </main>

@@ -521,6 +521,10 @@ section { background: transparent; }
 .card-body { padding:26px 28px 24px; }
 .card-label { color:var(--gold); font-size:9px; text-transform:uppercase; letter-spacing:.18em; }
 .card-body h3 { font-family:var(--serif); font-size:27px; margin:7px 0 10px; }
+.card-price { margin:0 0 18px; color:var(--stone); font-size:13px; }
+.card-price strong { color:var(--forest); font-size:17px; }
+.card-image .badge-booked { left:auto; right:17px; background:#a33b2f; color:#fff; }
+.field-note { display:block; min-height:16px; margin-top:6px; color:var(--stone); font-size:11px; }
 .card-text { color:var(--muted, #5d6b64); font-size:14px; line-height:1.6; margin:0 0 18px; }
 .card-body a { color:var(--ink); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; font-size:10px; font-weight:700; }
 .card-body a span { color:var(--gold); margin-left:8px; }
@@ -602,6 +606,31 @@ section { background: transparent; }
 .admin-action.approve { border-color:var(--forest); background:var(--forest); color:white; }
 .admin-action.decline { color:#a33b2f; }
 .admin-action:disabled { opacity:.55; cursor:wait; }
+.admin-tabs { display:flex; gap:4px; margin-top:22px; border-bottom:1px solid var(--line); overflow-x:auto; }
+.admin-tab { border:0; border-bottom:2px solid transparent; background:none; padding:12px 16px; color:var(--stone); font:inherit; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; white-space:nowrap; }
+.admin-tab[aria-selected="true"] { color:var(--forest); border-bottom-color:var(--gold); }
+.admin-panel { padding-top:22px; }
+.admin-panel h2 { margin:28px 0 12px; color:var(--forest-deep); font-family:var(--serif); font-size:26px; }
+.admin-panel-head { display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--stone); font-size:12px; }
+.admin-kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+.admin-kpi { padding:18px; background:var(--cream); }
+.admin-kpi p { margin:0; color:var(--stone); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.admin-kpi strong { display:block; margin:8px 0 4px; color:var(--forest); font-family:var(--serif); font-size:32px; line-height:1.1; }
+.admin-kpi small { color:var(--stone); font-size:11px; }
+.admin-note { margin-top:12px; color:var(--stone); font-size:11px; }
+.lodging-form { margin:20px 0; padding:22px; background:var(--cream); }
+.lodging-form h2 { margin-top:0; }
+.lodging-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+.lodging-grid label { display:flex; flex-direction:column; gap:7px; color:var(--ink); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.lodging-grid input, .lodging-grid select, .lodging-grid textarea { border:1px solid var(--line); background:white; padding:10px 12px; font:inherit; font-size:13px; text-transform:none; letter-spacing:normal; font-weight:400; }
+.lodging-wide { grid-column:1 / -1; }
+.lodging-photo { display:flex; align-items:center; gap:16px; }
+.lodging-photo img { width:120px; height:80px; object-fit:cover; }
+.lodging-photo img[hidden] { display:none; }
+.lodging-grid .lodging-check { flex-direction:row; align-items:center; }
+.lodging-actions { display:flex; align-items:center; gap:18px; margin-top:18px; }
+.admin-thumb { width:72px; height:52px; object-fit:cover; display:block; }
+.admin-tag-hidden { color:#a33b2f; font-weight:700; }
 .admin-empty { padding:24px 0; color:var(--stone); font-size:13px; }
 @media (max-width: 640px) {
     .admin-shell { padding:14px; }
@@ -611,6 +640,9 @@ section { background: transparent; }
     .admin-login-row .button { width:100%; }
     .admin-toolbar { align-items:flex-start; }
     .admin-table { min-width:800px; }
+    .admin-kpis { grid-template-columns:1fr 1fr; }
+    .lodging-grid { grid-template-columns:1fr; }
+    .admin-panel-head { flex-direction:column; align-items:flex-start; }
 }
 .contact-card { background:var(--forest); color:white; padding:42px 38px; }
 .contact-card h2 { font-size:38px; margin:14px 0 30px; }

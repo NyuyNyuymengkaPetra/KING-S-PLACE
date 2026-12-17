@@ -7,6 +7,19 @@ const defaultOrigins = [
 type JsonObject = Record<string, unknown>;
 type DbError = Error & { code?: string };
 
+const ADMIN_ACTIONS = new Set([
+    "admin-list", "admin-decision", "admin-summary", "admin-rooms", "admin-room-save", "admin-room-image",
+]);
+
+// Lodging photos are either files shipped with the website (Images/...) or
+// uploads in this project's public storage bucket.
+function validImageUrl(value: string): boolean {
+    if (/^Images\/[A-Za-z0-9 ._-]+\.(jpe?g|png|webp)$/i.test(value)) return true;
+    const base = Deno.env.get("SUPABASE_URL");
+    return Boolean(base) && value.startsWith(`${base}/storage/v1/object/public/room-images/`)
+        && /^[A-Za-z0-9._-]+$/.test(value.slice(`${base}/storage/v1/object/public/room-images/`.length));
+}
+
 function json(body: JsonObject, status: number, headers: HeadersInit = {}): Response {
     return new Response(JSON.stringify(body), {
         status,
@@ -156,17 +169,123 @@ Deno.serve(async (request: Request) => {
             return json({ error: "Invalid request." }, 400, headers);
         }
 
-        if (input.action === "admin-list" || input.action === "admin-decision") {
+        if (input.action === "rooms") {
+            const rooms = await supabaseFetch("rpc/get_public_rooms", "POST", {});
+            return json({ rooms: Array.isArray(rooms) ? rooms : [] }, 200, headers);
+        }
+
+        if (input.action === "availability") {
+            if (!validDate(input.checkIn) || !validDate(input.checkOut)
+                || (input.checkOut as string) <= (input.checkIn as string)) {
+                return json({ error: "Choose valid check-in and check-out dates." }, 400, headers);
+            }
+            try {
+                const rows = await supabaseFetch("rpc/get_room_availability", "POST", {
+                    p_check_in: input.checkIn,
+                    p_check_out: input.checkOut,
+                }) as Array<{ slug: string; available: number; capacity: number }>;
+                return json({
+                    availability: (rows ?? []).map(({ slug, available, capacity }) => ({ slug, available, capacity })),
+                }, 200, headers);
+            } catch (error) {
+                if ((error as DbError).code === "22023") {
+                    return json({ error: "Choose dates from today onwards." }, 400, headers);
+                }
+                throw error;
+            }
+        }
+
+        if (typeof input.action === "string" && ADMIN_ACTIONS.has(input.action)) {
             const admin = await requireAdmin(request, headers);
             if (admin instanceof Response) return admin;
 
+            if (input.action === "admin-summary") {
+                const summary = await supabaseFetch("rpc/admin_dashboard_summary", "POST", {});
+                return json({ summary: summary as JsonObject }, 200, headers);
+            }
+
+            if (input.action === "admin-rooms") {
+                const rooms = await supabaseFetch(
+                    "room_types?select=slug,name,description,capacity,price_per_night,currency,image_url,is_active,sort_order&order=sort_order.asc,name.asc",
+                    "GET",
+                );
+                return json({ rooms }, 200, headers);
+            }
+
+            if (input.action === "admin-room-save") {
+                const room = (input.room ?? {}) as JsonObject;
+                const slug = room.slug === undefined || room.slug === null || room.slug === "" ? null : room.slug;
+                const price = room.pricePerNight === "" || room.pricePerNight === null || room.pricePerNight === undefined
+                    ? null : Number(room.pricePerNight);
+                const capacity = Number(room.capacity);
+                const imageUrl = typeof room.imageUrl === "string" ? room.imageUrl.trim() : "";
+                if ((slug !== null && (typeof slug !== "string" || !/^[a-z0-9-]{1,80}$/.test(slug)))
+                    || typeof room.name !== "string" || room.name.trim().length < 2 || room.name.trim().length > 80
+                    || (room.description !== undefined && typeof room.description !== "string")
+                    || (typeof room.description === "string" && room.description.length > 1000)
+                    || !Number.isInteger(capacity) || capacity < 1 || capacity > 100
+                    || (price !== null && (!Number.isFinite(price) || price < 0 || price > 1e9))
+                    || (imageUrl && !validImageUrl(imageUrl))) {
+                    return json({ error: "Check the lodging details: name, units (1-100), price and photo." }, 400, headers);
+                }
+                try {
+                    const saved = await supabaseFetch("rpc/admin_save_room_type", "POST", {
+                        p_slug: slug,
+                        p_name: room.name.trim(),
+                        p_description: typeof room.description === "string" ? room.description.trim() : "",
+                        p_capacity: capacity,
+                        p_price_per_night: price,
+                        p_currency: typeof room.currency === "string" && room.currency.trim() ? room.currency.trim() : "XAF",
+                        p_image_url: imageUrl || null,
+                        p_is_active: room.isActive !== false,
+                        p_sort_order: Number.isInteger(room.sortOrder) ? room.sortOrder : null,
+                    }) as JsonObject[];
+                    return json({ room: saved?.[0] ?? null }, 200, headers);
+                } catch (error) {
+                    if ((error as DbError).code === "22023") {
+                        return json({ error: "Check the lodging details and try again." }, 400, headers);
+                    }
+                    throw error;
+                }
+            }
+
+            if (input.action === "admin-room-image") {
+                const types: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+                const contentType = typeof input.contentType === "string" ? input.contentType : "";
+                const data = typeof input.data === "string" ? input.data : "";
+                if (!types[contentType] || !data || data.length > 4_300_000) {
+                    return json({ error: "Upload a JPG, PNG or WebP photo of at most 3 MB." }, 400, headers);
+                }
+                let bytes: Uint8Array;
+                try {
+                    bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0));
+                } catch {
+                    return json({ error: "The photo could not be read. Try another file." }, 400, headers);
+                }
+                const url = Deno.env.get("SUPABASE_URL");
+                const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+                if (!url || !key) throw new Error("Supabase server configuration is incomplete.");
+                const objectName = `${crypto.randomUUID()}.${types[contentType]}`;
+                const upload = await fetch(`${url}/storage/v1/object/room-images/${objectName}`, {
+                    method: "POST",
+                    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": contentType },
+                    body: bytes,
+                });
+                if (!upload.ok) {
+                    console.error("Lodging photo upload failed:", upload.status, await upload.text());
+                    return json({ error: "The photo could not be uploaded. Try again." }, 502, headers);
+                }
+                return json({ imageUrl: `${url}/storage/v1/object/public/room-images/${objectName}` }, 200, headers);
+            }
+
             if (input.action === "admin-list") {
                 const reservations = await supabaseFetch(
-                    "reservations?select=id,full_name,email,phone,room_type_slug,check_in,check_out,status,created_at&order=created_at.desc&limit=200",
+                    "reservations?select=id,full_name,email,phone,room_type_slug,check_in,check_out,status,created_at,nightly_rate&order=created_at.desc&limit=200",
                     "GET",
                 );
                 return json({ reservations }, 200, headers);
             }
+
 
             if (!validUuid(input.reservationId)
                 || (input.decision !== "confirmed" && input.decision !== "declined")) {
