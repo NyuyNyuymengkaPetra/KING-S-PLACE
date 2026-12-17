@@ -1,18 +1,17 @@
 # Supabase booking deployment
 
-The public site sends reservation requests to the `booking` Edge Function. Turnstile verification is mandatory. The function calls the database with its server-side service-role key and creates a `pending` reservation; staff approval is still required before a stay is confirmed.
+The public site sends reservation requests to the `booking` Edge Function. Spam is filtered with a hidden honeypot field: requests that fill it get a fake success reply and are neither saved nor emailed. There is no CAPTCHA, so watch for junk pending requests and decline them. The function calls the database with its server-side service-role key and creates a `pending` reservation; staff approval is still required before a stay is confirmed.
 
 ## Project and public browser settings
 
-The public settings in `booking-config.js` point to Supabase project `trctaokmpnztwfrtpegh`. They contain only the project's publishable/anon key and Cloudflare Turnstile site key. These browser-visible values are not secrets. Never put a Supabase service-role key, Brevo API key, or Turnstile secret in a frontend file.
+The public settings in `booking-config.js` point to Supabase project `trctaokmpnztwfrtpegh`. They contain only the project's publishable/anon key, which is not a secret. Never put a Supabase service-role key or Brevo API key in a frontend file.
 
 The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project page URL is `https://nyuynyuymengkapetra.github.io/KING-S-PLACE/`.
 
 ## Required one-time setup
 
-1. In Cloudflare Turnstile, ensure the widget site key in `booking-config.js` is active and its allowed hostname includes `nyuynyuymengkapetra.github.io` (hostname only, no path). Keep the matching Turnstile secret key private.
-2. In Brevo, verify the sender domain and sender address. Reservation submission currently requires Brevo configuration so that the owner receives the existing approve/decline links.
-3. In Supabase, link the project and inspect migration history before applying any SQL. The verified remote ledger has the baseline migration `20261212000000` applied; `20261215000000` and later migrations were pending at the last check. Preserve applied migration files and use forward-only migrations. Deploying the Edge Function does not apply SQL migrations.
+1. In Brevo, verify the sender domain and sender address. Reservation submission currently requires Brevo configuration so that the owner receives the existing approve/decline links.
+2. In Supabase, link the project and inspect migration history before applying any SQL. The verified remote ledger has the baseline migration `20261212000000` applied; `20261215000000` and later migrations were pending at the last check. Preserve applied migration files and use forward-only migrations. Deploying the Edge Function does not apply SQL migrations.
 
    ```sh
    supabase login
@@ -21,13 +20,12 @@ The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project
    supabase functions deploy booking
    ```
 
-4. Set the Edge Function secrets in Supabase (never in `.env`, HTML, or JavaScript):
+3. Set the Edge Function secrets in Supabase (never in `.env`, HTML, or JavaScript):
 
    ```sh
    supabase secrets set \
      ALLOWED_ORIGINS="https://nyuynyuymengkapetra.github.io" \
      PUBLIC_SITE_URL="https://nyuynyuymengkapetra.github.io/KING-S-PLACE/" \
-     TURNSTILE_SECRET_KEY="YOUR_TURNSTILE_SECRET" \
      BREVO_API_KEY="YOUR_BREVO_API_KEY" \
      BREVO_SENDER_NAME="King's Place Guest House" \
      BREVO_SENDER_EMAIL="YOUR_VERIFIED_SENDER_ADDRESS" \
@@ -37,9 +35,9 @@ The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project
 
    Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the Edge Function runtime. Do not copy the service-role key into this repository.
 
-5. In Supabase Table Editor, review `public.room_types`. The migration adds the three public website room choices without deleting or overwriting existing categories. Their initial capacity is conservatively set to one unit each; adjust capacity only to match verified real inventory before accepting public bookings.
+4. In Supabase Table Editor, review `public.room_types`. The website offers Large Apartment, Smaller Apartment, Studio and Single Room; the older feature-based options are inactive. Keep each capacity in line with the real number of units.
 
-6. To use the private web dashboard, enable Supabase Auth email sign-in, ensure each authorized staff address already has an account, and add `https://YOUR_PUBLIC_DOMAIN/admin.html` to the Auth redirect URL allowlist. Keep `ADMIN_EMAILS` restricted to staff accounts. The dashboard reads and changes reservations only through the Edge Function; anonymous browser clients do not receive reservation-table access.
+5. To use the private web dashboard, enable Supabase Auth email sign-in, ensure each authorized staff address already has an account, and add `https://YOUR_PUBLIC_DOMAIN/admin.html` to the Auth redirect URL allowlist. Keep `ADMIN_EMAILS` restricted to staff accounts. The dashboard reads and changes reservations only through the Edge Function; anonymous browser clients do not receive reservation-table access.
 
 ## Approval and data access
 

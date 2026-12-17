@@ -81,33 +81,6 @@ async function supabaseFetch(path: string, method: "GET" | "POST", payload?: unk
     return data;
 }
 
-async function verifyTurnstile(token: unknown, secret: string, ip: string | null, hostname: string): Promise<boolean> {
-    if (typeof token !== "string" || !token) return false;
-    const body = new URLSearchParams({ secret, response: token });
-    if (ip) body.set("remoteip", ip);
-    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
-    });
-    if (!response.ok) {
-        console.error(`Turnstile siteverify HTTP ${response.status}`);
-        return false;
-    }
-    const result = await response.json();
-    const passed = result.success === true && result.hostname === hostname && result.action === "reservation";
-    if (!passed) {
-        console.error("Turnstile verification rejected:", JSON.stringify({
-            success: result.success,
-            errorCodes: result["error-codes"],
-            hostname: result.hostname,
-            expectedHostname: hostname,
-            action: result.action,
-        }));
-    }
-    return passed;
-}
-
 async function sendEmail(apiKey: string, senderName: string, senderEmail: string, to: string,
     subject: string, text: string, replyTo?: string): Promise<void> {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -309,13 +282,18 @@ Deno.serve(async (request: Request) => {
 
         const email = emailSettings();
         const publicSiteUrl = parsePublicSiteUrl();
-        const turnstileSecret = Deno.env.get("TURNSTILE_SECRET_KEY");
-        if (!email.key || !email.sender || !publicSiteUrl || !turnstileSecret) {
+        if (!email.key || !email.sender || !publicSiteUrl) {
             return json({ error: "Online booking is not fully configured yet. Please contact us by email." }, 503, headers);
         }
-        if (!await verifyTurnstile(input.turnstileToken, turnstileSecret,
-            request.headers.get("cf-connecting-ip"), publicSiteUrl.hostname)) {
-            return json({ error: "Spam verification failed. Please complete the check and try again." }, 400, headers);
+        // Honeypot: the hidden "website" field is invisible to people, so only bots fill it.
+        // Answer as if it worked so bots don't learn they were caught; nothing is saved or emailed.
+        if (typeof input.website === "string" && input.website.trim() !== "") {
+            console.warn("Booking request dropped by honeypot.");
+            return json({
+                reservationId: crypto.randomUUID(),
+                requestReceived: true,
+                notifications: { ownerEmail: "not_configured", guestEmail: "not_configured", smsOrWhatsApp: "not_configured" },
+            }, 201, headers);
         }
 
         const approvalToken = `${crypto.randomUUID()}${crypto.randomUUID()}`;

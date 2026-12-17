@@ -561,11 +561,10 @@ section { background: transparent; }
 .form-submit { width:100%; margin-top:4px; }
 .form-submit span { margin-left:12px; }
 .form-status { min-height:18px; margin-top:10px; text-align:center; color:var(--forest); font-size:12px; }
-.turnstile-container { min-height:65px; margin:12px 0 8px; overflow:hidden; }
+.hp-field { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .form-status[data-state="error"] { color:#a33b2f; }
 .form-status[data-state="success"] { color:var(--forest); }
 .form-submit:disabled { opacity:.65; cursor:wait; }
-@media (max-width: 420px) { .turnstile-container { margin-left:-2px; transform-origin:left top; } }
 .approval-page { min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--cream); }
 .approval-card { width:min(620px,100%); padding:clamp(28px,6vw,52px); background:var(--paper); box-shadow:0 18px 50px rgba(21,38,31,.10); }
 .approval-card h1 { margin:16px 0; color:var(--forest-deep); font-family:var(--serif); font-size:clamp(32px,7vw,48px); line-height:1.05; }

@@ -76,13 +76,10 @@ const reservationForm = document.querySelector('#reservation-form');
 const formStatus = document.querySelector('#form-status');
 if (reservationForm && formStatus) {
     const submitButton = reservationForm.querySelector('button[type="submit"]');
-    const turnstileContainer = document.querySelector('#turnstile-container');
     const config = window.KINGS_PLACE_CONFIG || {};
     const bookingUrl = config.supabaseUrl
         ? `${config.supabaseUrl.replace(/\/$/, '')}/functions/v1/booking`
         : '';
-    let captchaWidgetId = null;
-    let captchaToken = '';
     let submitting = false;
     let idempotencyKey = crypto.randomUUID();
     let submissionSignature = '';
@@ -90,38 +87,6 @@ if (reservationForm && formStatus) {
     const setStatus = (message, state = 'info') => {
         formStatus.textContent = message;
         formStatus.dataset.state = state;
-    };
-
-    const loadTurnstile = () => {
-        if (window.turnstile) return Promise.resolve(window.turnstile);
-        return new Promise((resolve, reject) => {
-            let script = document.querySelector('script[data-turnstile]');
-            if (script?.dataset.loaded === 'true' && window.turnstile) {
-                resolve(window.turnstile);
-                return;
-            }
-            const onLoad = () => window.turnstile
-                ? resolve(window.turnstile)
-                : reject(new Error('Spam protection failed to initialize. Please reload and try again.'));
-            const onError = () => reject(new Error('Spam protection could not be loaded. Check your connection or contact us by email.'));
-
-            if (!script) {
-                script = document.createElement('script');
-                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-                script.async = true;
-                script.defer = true;
-                script.dataset.turnstile = 'true';
-                script.addEventListener('load', () => {
-                    script.dataset.loaded = 'true';
-                    onLoad();
-                }, { once: true });
-                script.addEventListener('error', onError, { once: true });
-                document.head.append(script);
-            } else {
-                script.addEventListener('load', onLoad, { once: true });
-                script.addEventListener('error', onError, { once: true });
-            }
-        });
     };
 
     const bookingApi = async payload => {
@@ -139,26 +104,8 @@ if (reservationForm && formStatus) {
         return result;
     };
 
-    if (!bookingUrl || !config.supabaseAnonKey || !config.turnstileSiteKey) {
+    if (!bookingUrl || !config.supabaseAnonKey) {
         setStatus('Online booking is not configured yet. Please contact us by email.', 'error');
-    } else {
-        loadTurnstile().then(turnstile => {
-            captchaWidgetId = turnstile.render(turnstileContainer, {
-                sitekey: config.turnstileSiteKey,
-                action: 'reservation',
-                theme: 'light',
-                size: 'flexible',
-                callback: token => { captchaToken = token; },
-                'expired-callback': () => {
-                    captchaToken = '';
-                    setStatus('Verification expired. Please complete the spam-protection check again.', 'error');
-                },
-                'error-callback': () => {
-                    captchaToken = '';
-                    setStatus('Spam protection could not verify this browser. Please reload or contact us by email.', 'error');
-                }
-            });
-        }).catch(error => setStatus(error.message, 'error'));
     }
 
     reservationForm.addEventListener('submit', async event => {
@@ -176,12 +123,8 @@ if (reservationForm && formStatus) {
             reservationForm.elements.checkout.focus();
             return;
         }
-        if (!bookingUrl || !config.supabaseAnonKey || !config.turnstileSiteKey) {
+        if (!bookingUrl || !config.supabaseAnonKey) {
             setStatus('Online booking is not configured yet. Please contact us by email.', 'error');
-            return;
-        }
-        if (captchaWidgetId === null || !captchaToken) {
-            setStatus('Please complete the spam-protection check before submitting.', 'error');
             return;
         }
 
@@ -208,7 +151,7 @@ if (reservationForm && formStatus) {
                 action: 'request',
                 idempotencyKey,
                 ...bookingDetails,
-                turnstileToken: captchaToken
+                website: fields.get('website') || ''
             });
             if (result.requestReceived !== true || typeof result.reservationId !== 'string' || !result.reservationId) {
                 throw new Error('The server did not confirm that your request was saved. Please try again.');
@@ -216,7 +159,6 @@ if (reservationForm && formStatus) {
             setStatus('Request received and saved. Your stay is pending confirmation by our team; it is not confirmed yet.', 'success');
             idempotencyKey = crypto.randomUUID();
             submissionSignature = '';
-            captchaToken = '';
             reservationForm.reset();
             const todayValue = toDateValue(new Date());
             reservationForm.elements.checkin.min = todayValue;
@@ -227,8 +169,6 @@ if (reservationForm && formStatus) {
                 : error.message;
             setStatus(message || 'We could not save your request. Please try again or contact us by email.', 'error');
         } finally {
-            captchaToken = '';
-            if (window.turnstile && captchaWidgetId !== null) window.turnstile.reset(captchaWidgetId);
             submitting = false;
             if (submitButton) {
                 submitButton.disabled = false;
