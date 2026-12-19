@@ -29,7 +29,7 @@ The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project
      BREVO_API_KEY="YOUR_BREVO_API_KEY" \
      BREVO_SENDER_NAME="King's Place Guest House" \
      BREVO_SENDER_EMAIL="YOUR_VERIFIED_SENDER_ADDRESS" \
-   OWNER_EMAIL="kingsofplace@yahoo.com" \
+   OWNER_EMAIL="kingsplaceguesthouse@gmail.com" \
    ADMIN_EMAILS="AUTHORIZED_STAFF_EMAILS_COMMA_SEPARATED"
    ```
 

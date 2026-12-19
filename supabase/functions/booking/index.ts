@@ -443,7 +443,7 @@ Deno.serve(async (request: Request) => {
         let ownerEmail: "sent" | "failed" | "not_configured" = "not_configured";
         let guestEmail: "sent" | "failed" | "not_configured" = "not_configured";
         if (reservation.is_new) {
-            const owner = Deno.env.get("OWNER_EMAIL") ?? "kingsofplace@yahoo.com";
+            const owner = Deno.env.get("OWNER_EMAIL") ?? "kingsplaceguesthouse@gmail.com";
             const details = [
                 `Guest: ${(input.name as string).trim()}`, `Email: ${(input.email as string).trim()}`,
                 `Phone: ${(input.phone as string).trim()}`, `Room type: ${reservation.room_name}`,
