@@ -6,7 +6,7 @@ The public site sends reservation requests to the `booking` Edge Function. Spam 
 
 The public settings in `booking-config.js` point to Supabase project `trctaokmpnztwfrtpegh`. They contain only the project's publishable/anon key, which is not a secret. Never put a Supabase service-role key or Brevo API key in a frontend file.
 
-The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project page URL is `https://nyuynyuymengkapetra.github.io/KING-S-PLACE/`.
+The deployed site is hosted on Cloudflare Pages at `https://king-s-place.pages.dev/`. Its origin is `https://king-s-place.pages.dev` and the admin page is `https://king-s-place.pages.dev/admin.html`.
 
 ## Required one-time setup
 
@@ -24,8 +24,8 @@ The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project
 
    ```sh
    supabase secrets set \
-     ALLOWED_ORIGINS="https://nyuynyuymengkapetra.github.io" \
-     PUBLIC_SITE_URL="https://nyuynyuymengkapetra.github.io/KING-S-PLACE/" \
+       ALLOWED_ORIGINS="https://king-s-place.pages.dev" \
+       PUBLIC_SITE_URL="https://king-s-place.pages.dev/" \
      BREVO_API_KEY="YOUR_BREVO_API_KEY" \
      BREVO_SENDER_NAME="King's Place Guest House" \
      BREVO_SENDER_EMAIL="YOUR_VERIFIED_SENDER_ADDRESS" \
@@ -37,7 +37,7 @@ The deployed page origin is `https://nyuynyuymengkapetra.github.io`; its project
 
 4. In Supabase Table Editor, review `public.room_types`. The website offers Large Apartment, Smaller Apartment, Studio and Single Room; the older feature-based options are inactive. Keep each capacity in line with the real number of units.
 
-5. To use the private web dashboard, enable Supabase Auth email sign-in, ensure each authorized staff address already has an account, and add `https://YOUR_PUBLIC_DOMAIN/admin.html` to the Auth redirect URL allowlist. Keep `ADMIN_EMAILS` restricted to staff accounts. The dashboard reads and changes reservations only through the Edge Function; anonymous browser clients do not receive reservation-table access.
+5. To use the private web dashboard, enable Supabase Auth email sign-in, ensure each authorized staff address already has an account, set the Auth **Site URL** to `https://king-s-place.pages.dev/`, and add both `https://king-s-place.pages.dev/admin` and `https://king-s-place.pages.dev/admin.html` to the Auth redirect URL allowlist. Cloudflare Pages serves the admin route as `/admin`, which is the URL the sign-in flow uses. Keep `ADMIN_EMAILS` restricted to staff accounts. The dashboard reads and changes reservations only through the Edge Function; anonymous browser clients do not receive reservation-table access.
 
 ## Approval and data access
 
